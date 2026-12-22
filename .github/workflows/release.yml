@@ -56,12 +56,17 @@ jobs:
             echo "main.js too large for Obsidian Sync: $size bytes" >&2
             exit 1
           fi
-          if sed 's/require("obsidian")//g' "$dist/main.js" | grep -q 'require('; then
-            echo "bundle requires a Node module beyond the obsidian API" >&2
+          # The app supplies these three modules and no others.
+          if sed -E 's/require\("(obsidian|@codemirror\/(state|view))"\)//g' "$dist/main.js" | grep -q 'require('; then
+            echo "bundle requires a module the app does not supply" >&2
             exit 1
           fi
           if grep -q 'eval(' "$dist/main.js"; then
             echo "bundle contains eval" >&2
+            exit 1
+          fi
+          if [ ! -s "$dist/styles.css" ]; then
+            echo "styles.css is missing or empty" >&2
             exit 1
           fi
       - name: Attest build provenance
@@ -70,6 +75,7 @@ jobs:
           subject-path: |
             engine-src/obsidian/dist/main.js
             engine-src/obsidian/dist/manifest.json
+            engine-src/obsidian/dist/styles.css
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,5 +84,6 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             engine-src/obsidian/dist/main.js \
             engine-src/obsidian/dist/manifest.json \
+            engine-src/obsidian/dist/styles.css \
             --title "$GITHUB_REF_NAME" \
             --notes "Built from dcadolph/slop-chop@${ENGINE_REF}. The engine ships inside main.js as gzipped WebAssembly and is decoded in memory: no filesystem access, no network. Assets carry build provenance attestations; verify with: gh attestation verify main.js --repo dcadolph/slop-chop-obsidian"
