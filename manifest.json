@@ -1,9 +1,9 @@
 {
   "id": "slop-chop",
   "name": "slop-chop",
-  "version": "0.55.1",
-  "minAppVersion": "1.4.0",
-  "description": "Chop AI slop from your notes. The rules engine runs locally in the app; your text never leaves the vault.",
+  "version": "0.56.0",
+  "minAppVersion": "1.4.10",
+  "description": "Underlines stock AI phrasing as you write, says why, and fixes it in a click. Runs on your computer. Your text never leaves the vault.",
   "author": "dcadolph",
   "authorUrl": "https://slop-chop.com",
   "isDesktopOnly": true

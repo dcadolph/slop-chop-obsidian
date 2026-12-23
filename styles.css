@@ -1,0 +1,1083 @@
+/* slop-chop for Obsidian. Theme variables only, so it fits every theme, light and dark. */
+
+.slop-chop-notice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-2);
+}
+
+.slop-chop-problem {
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.slop-chop-problem:empty {
+  display: none;
+}
+
+.slop-chop-list textarea {
+  min-width: 16em;
+  resize: vertical;
+}
+
+.slop-chop-changes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slop-chop-change {
+  align-items: center;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  gap: var(--size-4-3);
+  justify-content: space-between;
+  padding: var(--size-4-2) 0;
+}
+
+.slop-chop-change-text {
+  color: var(--text-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.slop-chop-change-text del {
+  background-color: rgba(var(--color-red-rgb), 0.15);
+  color: var(--text-normal);
+  text-decoration: line-through;
+}
+
+.slop-chop-change-text ins {
+  background-color: rgba(var(--color-green-rgb), 0.15);
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.slop-chop-change-text del + ins {
+  margin-inline-start: 2px;
+}
+
+.slop-chop-change button {
+  flex-shrink: 0;
+}
+
+.slop-chop-change.is-put-back .slop-chop-change-text {
+  opacity: 0.6;
+}
+
+label.slop-chop-change {
+  cursor: pointer;
+  justify-content: flex-start;
+}
+
+.slop-chop-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin: 0 0 var(--size-4-2);
+}
+
+.slop-chop-status:empty {
+  display: none;
+}
+
+/* The button stays in reach under a long list. */
+.slop-chop-review-foot {
+  background-color: var(--modal-background);
+  border-top: 1px solid var(--background-modifier-border);
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--size-4-3) 0;
+  position: sticky;
+}
+
+/* Marks. The style of the line tells the two kinds apart, so it works without color. */
+
+.slop-chop-mark {
+  text-decoration-color: var(--color-orange);
+  text-decoration-line: underline;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.slop-chop-mark.can-fix {
+  text-decoration-style: solid;
+}
+
+.slop-chop-mark.needs-you {
+  text-decoration-style: dotted;
+}
+
+.slop-chop-tint {
+  background-color: rgba(var(--color-orange-rgb), 0.15);
+  border-radius: 2px;
+}
+
+/* The heat strip. The bars are solid or dotted as the underlines are, and only they take clicks. */
+
+.slop-chop-strip {
+  pointer-events: none;
+  position: absolute;
+  width: 14px;
+  z-index: 1;
+}
+
+.slop-chop-heat {
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  width: 100%;
+}
+
+.slop-chop-heat > span {
+  background-color: var(--color-orange);
+  border-radius: 1.5px;
+  height: 3px;
+  position: absolute;
+  right: 0;
+  transform-origin: right;
+}
+
+.slop-chop-heat.needs-you > span {
+  background: repeating-linear-gradient(to right, var(--color-orange) 0 2px, transparent 2px 4px);
+  border-radius: 0;
+  height: 2px;
+}
+
+.slop-chop-heat.is-1 > span {
+  opacity: 0.5;
+  width: 6px;
+}
+
+.slop-chop-heat.is-2 > span {
+  opacity: 0.75;
+  width: 10px;
+}
+
+.slop-chop-heat.is-3 > span {
+  width: 14px;
+}
+
+/* Dots have half the ink of a bar, so they are stronger. */
+.slop-chop-heat.needs-you.is-1 > span {
+  opacity: 0.8;
+}
+
+.slop-chop-heat.needs-you.is-2 > span {
+  opacity: 0.9;
+}
+
+.slop-chop-heat:hover > span,
+.slop-chop-heat.needs-you:hover > span {
+  opacity: 1;
+}
+
+.slop-chop-heat.is-leaving {
+  pointer-events: none;
+}
+
+.slop-chop-heat.is-leaving > span {
+  animation: slop-chop-shrink 0.2s ease-in forwards;
+}
+
+@keyframes slop-chop-shrink {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* The show of a chop. The old words lie over the new ones until the beat. */
+
+.slop-chop-tint.is-dropped {
+  animation: slop-chop-leave 0.15s forwards;
+}
+
+.slop-chop-tint.is-back {
+  animation: slop-chop-leave 0.6s ease-in forwards;
+}
+
+.slop-chop-struck {
+  animation: slop-chop-strike 0s ease-out both;
+  background-color: rgba(var(--color-orange-rgb), 0.15);
+  background-image: linear-gradient(var(--color-red), var(--color-red));
+  background-position: 0 58%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  border-radius: 2px;
+}
+
+/* The editor puts an empty image beside a widget, where a line could break that did not before. */
+.slop-chop-cover + .cm-widgetBuffer {
+  display: none;
+}
+
+.slop-chop-fresh {
+  background-color: rgba(var(--color-green-rgb), 0.2);
+  border-radius: 2px;
+}
+
+.slop-chop-fresh.is-leaving {
+  animation: slop-chop-leave 0.5s forwards;
+}
+
+@keyframes slop-chop-strike {
+  to {
+    background-size: 100% 2px;
+    color: var(--text-muted);
+    text-decoration-color: transparent;
+  }
+}
+
+@keyframes slop-chop-leave {
+  to {
+    background-color: transparent;
+  }
+}
+
+/* The popover. */
+
+.cm-tooltip.slop-chop-popover {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-tight);
+  margin-top: 4px;
+  max-width: min(340px, 90vw);
+  padding: var(--size-4-3);
+  z-index: var(--layer-popover);
+}
+
+/* The offer under a paste. */
+.cm-tooltip.slop-chop-offer {
+  align-items: center;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  color: var(--text-muted);
+  display: flex;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+  gap: var(--size-4-3);
+  line-height: var(--line-height-tight);
+  margin-top: 4px;
+  padding: var(--size-4-1) var(--size-4-1) var(--size-4-1) var(--size-4-3);
+  white-space: nowrap;
+  z-index: var(--layer-popover);
+}
+
+.slop-chop-tell + .slop-chop-tell {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: var(--size-4-3);
+  padding-top: var(--size-4-3);
+}
+
+.slop-chop-swap {
+  font-size: var(--font-ui-medium);
+  overflow-wrap: anywhere;
+}
+
+.slop-chop-was {
+  color: var(--text-muted);
+}
+
+.slop-chop-popover p {
+  color: var(--text-muted);
+  margin: var(--size-4-1) 0 0;
+}
+
+.slop-chop-popover p.slop-chop-linked {
+  color: var(--text-normal);
+}
+
+.slop-chop-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+}
+
+.slop-chop-buttons button {
+  height: auto;
+  min-height: var(--input-height);
+  white-space: normal;
+}
+
+@media (hover: none) {
+  .slop-chop-buttons button {
+    min-height: 44px;
+  }
+}
+
+.slop-chop-sample .cm-editor {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+}
+
+/* Outside a note the editor falls back to a monospace font. */
+.slop-chop-sample .cm-scroller {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-medium);
+}
+
+.slop-chop-sample .cm-editor.cm-focused {
+  outline: 2px solid var(--background-modifier-border-focus);
+}
+
+/* The meter. The gaps sit at 25 and 55, so the band shows without color. */
+
+.in-low {
+  --slop-chop-band: var(--color-green);
+  --slop-chop-band-rgb: var(--color-green-rgb);
+}
+
+.in-mid {
+  --slop-chop-band: var(--color-orange);
+  --slop-chop-band-rgb: var(--color-orange-rgb);
+}
+
+.in-high {
+  --slop-chop-band: var(--color-red);
+  --slop-chop-band-rgb: var(--color-red-rgb);
+}
+
+.slop-chop-meter {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  width: 100%;
+}
+
+.slop-chop-meter.for-status,
+.slop-chop-meter.for-row {
+  display: inline-flex;
+  gap: 2px;
+  height: 4px;
+  margin-inline-end: var(--size-4-2);
+  vertical-align: middle;
+  width: 28px;
+}
+
+.slop-chop-meter.for-row {
+  height: 6px;
+  width: 56px;
+}
+
+.slop-chop-meter-part {
+  background-color: var(--background-modifier-border);
+  flex: 25 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.slop-chop-meter-part.is-low {
+  border-end-start-radius: 4px;
+  border-start-start-radius: 4px;
+}
+
+.slop-chop-meter-part.is-mid {
+  flex-grow: 30;
+}
+
+.slop-chop-meter-part.is-high {
+  border-end-end-radius: 4px;
+  border-start-end-radius: 4px;
+  flex-grow: 45;
+}
+
+.slop-chop-meter-fill {
+  background-color: var(--slop-chop-band);
+  display: block;
+  height: 100%;
+}
+
+/* A cap at the start says that zero is a result and not a missing one. */
+.slop-chop-meter.is-zero .is-low .slop-chop-meter-fill {
+  min-width: 3px;
+}
+
+/* One glint runs along the bar when a chop leaves the note clean. */
+.slop-chop-meter.is-glinting {
+  overflow: hidden;
+  position: relative;
+}
+
+.slop-chop-meter.is-glinting::after {
+  animation: slop-chop-glint 0.6s ease-in-out var(--slop-chop-since, 0s) both;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  content: "";
+  inset: 0 auto 0 0;
+  position: absolute;
+  width: 30%;
+}
+
+@keyframes slop-chop-glint {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(334%);
+  }
+}
+
+/* The panel. */
+
+.slop-chop-panel p {
+  margin: 0;
+}
+
+.slop-chop-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding-bottom: var(--size-4-3);
+}
+
+.slop-chop-score {
+  align-items: center;
+  display: flex;
+  gap: var(--size-4-2);
+}
+
+/* A quick check is over before the score would fade. */
+.slop-chop-score.is-checking,
+.slop-chop-meter.is-checking {
+  opacity: 0.5;
+  transition: opacity 0.2s 0.3s;
+}
+
+.slop-chop-value {
+  font-size: 3.5em;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-semibold);
+  line-height: 1;
+}
+
+.slop-chop-band {
+  font-size: var(--font-ui-medium);
+}
+
+.slop-chop-pill {
+  background-color: rgba(var(--slop-chop-band-rgb), 0.15);
+  border-radius: 1em;
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-tight);
+  padding: 2px var(--size-4-2);
+}
+
+.slop-chop-panel .slop-chop-about {
+  margin-inline-start: auto;
+  padding: 2px;
+}
+
+.slop-chop-count,
+.slop-chop-message {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.slop-chop-panel button.slop-chop-link {
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: var(--cursor-link);
+  font-size: inherit;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.slop-chop-result {
+  background-color: var(--background-secondary-alt);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+  padding: var(--size-4-2) var(--size-4-3);
+}
+
+.slop-chop-result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1) var(--size-4-3);
+  margin-top: var(--size-4-1);
+}
+
+.slop-chop-habit {
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-tight);
+  padding: var(--size-4-1) var(--size-4-2);
+}
+
+.slop-chop-message + button {
+  margin-top: var(--size-4-3);
+}
+
+.slop-chop-main {
+  display: flex;
+  gap: var(--size-4-2);
+}
+
+.slop-chop-panel .slop-chop-group-name {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  margin: var(--size-4-3) 0 var(--size-4-1);
+}
+
+.slop-chop-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slop-chop-rows .slop-chop-rows {
+  padding-inline-start: var(--size-4-3);
+}
+
+.slop-chop-panel button.slop-chop-row {
+  background: none;
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  color: var(--text-normal);
+  display: block;
+  font-size: var(--font-ui-small);
+  height: auto;
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+  padding: var(--size-4-1) var(--size-4-2);
+  text-align: start;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+.slop-chop-panel button.slop-chop-toggle {
+  color: inherit;
+  font-weight: inherit;
+  padding-inline-start: 0;
+}
+
+.slop-chop-toggle::after {
+  content: " ▸";
+}
+
+.slop-chop-toggle[aria-expanded="true"]::after {
+  content: " ▾";
+}
+
+.slop-chop-panel button.slop-chop-row:hover,
+.slop-chop-panel button.slop-chop-row[aria-expanded="true"]:not(.slop-chop-toggle) {
+  background-color: var(--background-modifier-hover);
+}
+
+.slop-chop-panel button.slop-chop-row:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.slop-chop-around {
+  color: var(--text-muted);
+}
+
+.slop-chop-match {
+  background-color: rgba(var(--color-orange-rgb), 0.15);
+  border-radius: 2px;
+}
+
+.slop-chop-to {
+  display: inline-block;
+  font-weight: var(--font-semibold);
+}
+
+.slop-chop-tag {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  margin-inline-start: var(--size-4-2);
+  padding: 0 var(--size-4-1);
+  white-space: nowrap;
+}
+
+.slop-chop-detail {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-3);
+}
+
+/* The vault scan. */
+
+.slop-chop-scan-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+}
+
+.slop-chop-scan-bar input {
+  flex: 1 1 12em;
+}
+
+.slop-chop-scan-bar select {
+  max-width: 16em;
+}
+
+.slop-chop-scan .slop-chop-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.slop-chop-scan-table {
+  border-collapse: collapse;
+  font-size: var(--font-ui-small);
+  width: 100%;
+}
+
+.slop-chop-scan-table[hidden] {
+  display: none;
+}
+
+.slop-chop-scan-table th {
+  background-color: var(--background-primary);
+  box-shadow: inset 0 -1px var(--background-modifier-border);
+  color: var(--text-muted);
+  font-weight: var(--font-semibold);
+  position: sticky;
+  text-align: end;
+  top: calc(var(--slop-chop-bar, 0px) - var(--size-4-4));
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.slop-chop-scan-table th:nth-child(2) {
+  text-align: start;
+}
+
+.slop-chop-scan-table th,
+.slop-chop-scan-table td {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: var(--size-4-2);
+}
+
+.slop-chop-scan-table tbody tr {
+  cursor: var(--cursor-link);
+}
+
+.slop-chop-scan-table tbody tr:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.slop-chop-scan-note {
+  overflow-wrap: anywhere;
+}
+
+.slop-chop-scan-table button.slop-chop-link {
+  background: none;
+  box-shadow: none;
+  color: var(--text-normal);
+  cursor: inherit;
+  display: inline;
+  font-size: inherit;
+  height: auto;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+.slop-chop-scan-table button.slop-chop-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.slop-chop-scan-folder {
+  color: var(--text-muted);
+  display: block;
+  font-size: var(--font-ui-smaller);
+}
+
+.slop-chop-scan-number,
+.slop-chop-scan-date {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.slop-chop-scan-date {
+  color: var(--text-muted);
+}
+
+/* The checkbox takes clicks a little around it, so a near miss does not open the note. */
+.slop-chop-scan-table .slop-chop-scan-pick {
+  padding: 0;
+  width: 1px;
+}
+
+.slop-chop-scan-pick label {
+  cursor: default;
+  display: flex;
+  padding: var(--size-4-2);
+}
+
+.slop-chop-scan-pick input[type="checkbox"] {
+  margin: 0;
+}
+
+.slop-chop-scan-pick input[type="checkbox"]:disabled {
+  visibility: hidden;
+}
+
+.slop-chop-scan-table tbody tr.is-picked {
+  background-color: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+}
+
+.slop-chop-scan-note .slop-chop-problem {
+  display: block;
+}
+
+.slop-chop-scan-folder:empty {
+  display: none;
+}
+
+/* The app draws its own checkboxes and has no look for one that is ticked in part. */
+.slop-chop-pick input[type="checkbox"]:indeterminate,
+.slop-chop-places input[type="checkbox"]:indeterminate,
+.slop-chop-scan-pick input[type="checkbox"]:indeterminate {
+  background: linear-gradient(var(--interactive-accent), var(--interactive-accent)) center / 8px 2px no-repeat;
+  border-color: var(--interactive-accent);
+}
+
+/* What a chop did to a note. The room for it is there from the start of the run, so nothing shifts. */
+/* The mark of a clean note with one bad part. Its room is kept in every row, so the scores line up. */
+.slop-chop-scan-part {
+  background-color: var(--color-red);
+  border-radius: 50%;
+  display: inline-block;
+  height: 6px;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+  visibility: hidden;
+  width: 6px;
+}
+
+.slop-chop-scan-part.is-shown {
+  visibility: visible;
+}
+
+.slop-chop-scan-was {
+  color: var(--text-muted);
+}
+
+.slop-chop-scan-table.is-held .slop-chop-scan-was {
+  display: inline-block;
+  min-width: 6ch;
+}
+
+/* The bar over the list: what is picked, the run, its result, and the way back. */
+.slop-chop-vault-bar {
+  align-items: center;
+  background-color: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+  gap: var(--size-4-2) var(--size-4-3);
+  justify-content: space-between;
+  padding: var(--size-4-2);
+  position: sticky;
+  top: calc(-1 * var(--size-4-4));
+  z-index: 2;
+}
+
+.slop-chop-vault-bar[hidden] {
+  display: none;
+}
+
+.slop-chop-vault-says {
+  flex: 1 1 16em;
+}
+
+.slop-chop-vault-does {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+/* The two-sided windows of a vault chop. */
+.slop-chop-vault-window {
+  height: min(85vh, 760px);
+  max-width: 94vw;
+  width: 1040px;
+}
+
+.slop-chop-vault-window .slop-chop-changes {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slop-chop-tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--size-4-4);
+}
+
+.slop-chop-tabs button.slop-chop-tab {
+  background: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text-muted);
+  height: auto;
+  padding: var(--size-4-1) 0 var(--size-4-2);
+}
+
+.slop-chop-tabs button.slop-chop-tab:hover {
+  color: var(--text-normal);
+}
+
+.slop-chop-tabs button.slop-chop-tab[aria-selected="true"] {
+  border-bottom-color: var(--interactive-accent);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.slop-chop-tabs button.slop-chop-tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* The review by change. A row opens to show its places. */
+.slop-chop-by-change {
+  border-top: 1px solid var(--background-modifier-border);
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--size-4-2) 0;
+}
+
+.slop-chop-sides[hidden],
+.slop-chop-by-change[hidden] {
+  display: none;
+}
+
+.slop-chop-pick.slop-chop-swap button.slop-chop-pick-name {
+  align-items: center;
+  flex-direction: row;
+  gap: var(--size-4-2);
+  justify-content: flex-start;
+}
+
+.slop-chop-swap button.slop-chop-pick-name::before {
+  border-block: 4px solid transparent;
+  border-inline-start: 5px solid var(--text-faint);
+  content: "";
+  flex-shrink: 0;
+}
+
+.slop-chop-swap button.slop-chop-pick-name[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.slop-chop-changes ul.slop-chop-places {
+  margin-inline-start: calc(var(--checkbox-size) + var(--size-4-4));
+  padding: 0 var(--size-4-2) var(--size-4-3) 0;
+}
+
+.slop-chop-places .slop-chop-change-about {
+  margin-inline-start: auto;
+  max-width: 30%;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.slop-chop-sides {
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.slop-chop-changes ul.slop-chop-notes {
+  border-inline-end: 1px solid var(--background-modifier-border);
+  flex: 0 0 300px;
+  overflow-y: auto;
+  padding: var(--size-4-2) var(--size-4-2) var(--size-4-2) 0;
+}
+
+.slop-chop-note-changes {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--size-4-3);
+}
+
+.slop-chop-pick {
+  align-items: center;
+  border-radius: var(--radius-s);
+  display: flex;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2);
+}
+
+.slop-chop-pick:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.slop-chop-pick.is-at {
+  background-color: var(--background-modifier-active-hover);
+}
+
+.slop-chop-pick input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.slop-chop-pick input[type="checkbox"]:disabled {
+  visibility: hidden;
+}
+
+.slop-chop-pick button.slop-chop-pick-name {
+  align-items: flex-start;
+  background: none;
+  box-shadow: none;
+  color: var(--text-normal);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+.slop-chop-pick button.slop-chop-pick-name:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.slop-chop-pick-title {
+  overflow-wrap: anywhere;
+}
+
+/* The dot of a note that has not been looked at. */
+.slop-chop-pick.is-new .slop-chop-pick-title::after {
+  background-color: var(--interactive-accent);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 6px;
+  margin-inline-start: var(--size-4-2);
+  vertical-align: middle;
+  width: 6px;
+}
+
+.slop-chop-pick-detail,
+.slop-chop-pick-score,
+.slop-chop-change-about {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.slop-chop-pick-score {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slop-chop-pick.is-out .slop-chop-pick-title,
+.slop-chop-pick.is-out .slop-chop-pick-score {
+  opacity: 0.6;
+}
+
+.slop-chop-change-about {
+  flex-shrink: 0;
+}
+
+.slop-chop-note-head {
+  align-items: center;
+  display: flex;
+  gap: var(--size-4-3);
+  padding-bottom: var(--size-4-3);
+}
+
+.slop-chop-note-head > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.slop-chop-note-name {
+  font-weight: var(--font-semibold);
+  overflow-wrap: anywhere;
+}
+
+.slop-chop-vault-foot {
+  align-items: center;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  gap: var(--size-4-4);
+  justify-content: flex-end;
+  padding-top: var(--size-4-3);
+}
+
+.slop-chop-kept {
+  color: var(--text-muted);
+  flex: 1 1 0;
+  font-size: var(--font-ui-smaller);
+  margin: 0;
+}
+
+.slop-chop-go {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  gap: var(--size-4-3);
+}
+
+.slop-chop-unseen {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+@media (max-width: 700px) {
+  .slop-chop-sides,
+  .slop-chop-vault-foot {
+    flex-direction: column;
+  }
+
+  .slop-chop-changes ul.slop-chop-notes {
+    border-block-end: 1px solid var(--background-modifier-border);
+    border-inline-end: 0;
+    flex: 0 1 38%;
+  }
+
+  .slop-chop-vault-foot {
+    align-items: stretch;
+  }
+
+  .slop-chop-kept {
+    flex: none;
+  }
+}
+
+/* Room for three digits, so the bars line up down the page. */
+.slop-chop-scan-score {
+  display: inline-block;
+  min-width: 3.2ch;
+}
+
+@media (hover: none) {
+  .slop-chop-scan-table button.slop-chop-link,
+  .slop-chop-panel button,
+  .slop-chop-panel button.slop-chop-link {
+    min-height: 44px;
+  }
+}
